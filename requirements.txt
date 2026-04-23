@@ -1,0 +1,43 @@
+# ── Core LLM / Agent framework ────────────────────────────────────────────────
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-google-genai>=2.0.0
+langchain-community>=0.3.0
+
+# ── Search tools ──────────────────────────────────────────────────────────────
+tavily-python>=0.5.0
+
+# ── Web scraping ──────────────────────────────────────────────────────────────
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+lxml>=5.3.0
+
+# ── Frontend ──────────────────────────────────────────────────────────────────
+streamlit>=1.40.0
+
+# ── Export ────────────────────────────────────────────────────────────────────
+jinja2>=3.1.0
+weasyprint>=62.0        # PDF (requires system GTK libs – use Docker)
+markdown>=3.7.0
+
+# ── Config / Settings ─────────────────────────────────────────────────────────
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.0
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+structlog>=24.4.0
+
+# ── State persistence / caching ───────────────────────────────────────────────
+redis>=5.2.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+tenacity>=9.0.0         # Retry / backoff
+httpx>=0.28.0
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+pytest-cov>=6.0.0
+pytest-mock>=3.14.0

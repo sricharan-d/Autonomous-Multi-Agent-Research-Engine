@@ -1,0 +1,73 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────
+#  Multi-Agent Research Engine — docker-compose
+#
+#  Usage:
+#    Default (in-memory store):
+#      docker-compose up
+#
+#    With Redis:
+#      docker-compose --profile redis up
+# ─────────────────────────────────────────────────────────
+
+services:
+
+  # ── Main application ──────────────────────────────────
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: research-engine:latest
+    container_name: research-engine-app
+    ports:
+      - "8501:8501"
+    env_file:
+      - ../.env
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+      - PYTHONPATH=/app
+    volumes:
+      # Mount source for live reload in development
+      - ..:/app
+    depends_on:
+      redis:
+        condition: service_healthy
+        required: false
+    restart: unless-stopped
+    networks:
+      - research-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ── Optional Redis (activate with --profile redis) ────
+  redis:
+    image: redis:7-alpine
+    container_name: research-engine-redis
+    profiles:
+      - redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
+    networks:
+      - research-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+networks:
+  research-net:
+    driver: bridge
+
+volumes:
+  redis_data:
+    driver: local
